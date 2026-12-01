@@ -121,7 +121,9 @@ int main(int argc, char* argv[])
         std::println("Usage: bad_apple_terminal <path_to_video> [dark_hex light_hex]");
         return 1;
     }
-
+#if defined(_WIN32)
+    SetConsoleOutputCP(CP_UTF8);
+#endif
     Rgb darkColor{.r = 0, .g = 0, .b = 0};
     Rgb lightColor{.r = 255, .g = 255, .b = 255};
 
